@@ -1,0 +1,56 @@
+<form class="order-form" [formGroup]="form" (ngSubmit)="submit()">
+  <p *ngIf="product" class="order-form__product">Выбрана пицца: {{ product.title }}</p>
+
+  <div class="order-form__field">
+    <input
+      formControlName="name"
+      placeholder="Ваше имя"
+      autocomplete="name"
+      (keydown)="blockDot($event)"
+      (beforeinput)="blockDotInput($event)"
+      (input)="removeDotsFromName()"
+    />
+    <div class="order-form__errors" *ngIf="form.controls.name.touched && form.controls.name.invalid">
+      <span *ngIf="form.controls.name.hasError('required')">Введите имя</span>
+      <span *ngIf="form.controls.name.hasError('minlength')">Минимум 2 символа</span>
+    </div>
+  </div>
+
+  <div class="order-form__field">
+    <input formControlName="address" placeholder="Адрес доставки" autocomplete="street-address" />
+  </div>
+
+  <div class="order-form__field">
+    <input
+      formControlName="phone"
+      type="tel"
+      inputmode="tel"
+      placeholder="Телефон"
+      autocomplete="tel"
+      (keydown)="blockInvalidPhoneChar($event)"
+      (beforeinput)="blockInvalidPhoneInput($event)"
+      (input)="sanitizePhone()"
+    />
+    <div class="order-form__errors" *ngIf="form.controls.phone.touched && form.controls.phone.invalid">
+      <span *ngIf="form.controls.phone.hasError('required')">Введите телефон</span>
+      <span *ngIf="form.controls.phone.hasError('pattern')">Введите корректный телефон</span>
+    </div>
+  </div>
+
+  <div class="order-form__field">
+    <input formControlName="email" type="email" placeholder="Email" autocomplete="email" />
+    <div class="order-form__errors" *ngIf="form.controls.email.touched && form.controls.email.invalid">
+      <span *ngIf="form.controls.email.hasError('required')">Введите email</span>
+      <span *ngIf="form.controls.email.hasError('email')">Введите корректный email</span>
+    </div>
+  </div>
+
+  <button
+    mat-flat-button
+    type="submit"
+    class="order-form__button"
+    [disabled]="form.invalid || isSubmitting"
+  >
+    {{ isSubmitting ? 'Отправляем...' : 'Оформить заказ' }}
+  </button>
+</form>

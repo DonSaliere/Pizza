@@ -1,0 +1,21 @@
+<div
+  *ngIf="isOpen"
+  class="image-viewer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Просмотр изображения товара"
+  (click)="close()"
+>
+  <figure class="image-viewer__content" (click)="$event.stopPropagation()">
+    <button
+      mat-flat-button
+      type="button"
+      class="image-viewer__close"
+      aria-label="Закрыть просмотр изображения"
+      (click)="close()"
+    >
+      ×
+    </button>
+    <img [src]="imageUrl" [alt]="alt" />
+  </figure>
+</div>

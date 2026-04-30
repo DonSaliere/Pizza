@@ -1,0 +1,123 @@
+<app-header />
+
+<section class="hero">
+  <div class="hero__inner">
+    <div class="hero__content">
+      <h1 class="hero__title">
+        Самая вкусная пицца в мире
+        <span>только в Pizza Cheff</span>
+      </h1>
+
+      <div class="hero__features" aria-label="Преимущества Pizza Cheff">
+        <article class="hero-feature">
+          <img src="assets/svg/hop.svg" alt="" class="hero-feature__icon" aria-hidden="true" />
+          <div>
+            <h2>Лучшее тесто</h2>
+            <p>Мы создаем тесто только из отборной итальянской муки наивысшего качества</p>
+          </div>
+        </article>
+
+        <article class="hero-feature">
+          <img src="assets/svg/kitchen.svg" alt="" class="hero-feature__icon" aria-hidden="true" />
+          <div>
+            <h2>Лучшие повара</h2>
+            <p>Пиццы готовят самые профессиональные итальянские повара</p>
+          </div>
+        </article>
+
+        <article class="hero-feature">
+          <img src="assets/svg/seo.svg" alt="" class="hero-feature__icon" aria-hidden="true" />
+          <div>
+            <h2>Гарантия качества</h2>
+            <p>Наша пиццерия получила множество наград и признаний по всему миру</p>
+          </div>
+        </article>
+
+        <article class="hero-feature">
+          <img src="assets/svg/holidays.svg" alt="" class="hero-feature__icon" aria-hidden="true" />
+          <div>
+            <h2>Отборные рецепты</h2>
+            <p>Мы используем рецепты от мировых лидеров в изготовлении пиццы</p>
+          </div>
+        </article>
+      </div>
+
+      <a mat-raised-button color="primary" href="#products" class="hero__button">
+        Выбрать пиццу
+      </a>
+    </div>
+
+    <div class="hero__media">
+      <img [src]="heroImageUrl" alt="Пицца Pizza Cheff" />
+    </div>
+  </div>
+</section>
+
+<section class="products-section" id="products">
+  <h2 class="products-section__title">Выберите свою любимую пиццу</h2>
+
+  <div class="products-section__grid">
+    <app-product-card
+      *ngFor="let product of products"
+      [product]="product"
+      (imageSelected)="openImageViewer(product)"
+      (order)="openOrder(product)"
+    />
+  </div>
+</section>
+
+<section class="delivery-section" id="delivery">
+  <div class="delivery-section__content">
+    <h2>
+      <span>Хватит думать!</span>
+      Доставим заказ за 30 минут!
+    </h2>
+    <p>
+      Мы гарантированно доставим вашу пиццу за 30 минут с момента оформления заказа.
+      Если мы опоздаем даже на 1 минуту - вы получаете весь заказ бесплатно и ваучер
+      на скидку на следующий заказ. Мы гордимся нашим сервисом и сделаем всё, чтобы
+      наш клиент был доволен и не остался голодный!
+    </p>
+  </div>
+
+  <div class="delivery-section__form">
+    <app-order-form
+      [product]="selectedProduct"
+      [isSubmitting]="isSubmitting"
+      [resetToken]="orderFormResetToken"
+      (submitted)="submitOrder($event)"
+    />
+  </div>
+
+  <div class="delivery-section__image">
+    <img src="assets/images/piza-form.png" alt="Пицца с овощами" />
+  </div>
+</section>
+
+<app-modal
+  [isOpen]="isOrderModalOpen"
+  title="Заказ"
+  (closed)="closeOrder()"
+>
+  <app-order-form
+    [product]="selectedProduct"
+    [isSubmitting]="isSubmitting"
+    [resetToken]="orderFormResetToken"
+    (submitted)="submitOrder($event)"
+  />
+</app-modal>
+
+<app-modal
+  [isOpen]="isThanksModalOpen"
+  title="Спасибо за заказ"
+  (closed)="closeThanksModal()"
+>
+  <p class="thanks-modal__text">Спасибо за заказ</p>
+</app-modal>
+
+<app-image-viewer
+  [isOpen]="isImageViewerOpen"
+  [imageUrl]="selectedImageUrl"
+  [alt]="selectedImageAlt"
+  (closed)="closeImageViewer()"
+/>

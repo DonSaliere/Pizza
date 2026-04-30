@@ -1,0 +1,18 @@
+<section *ngIf="isOpen" class="modal" role="dialog" aria-modal="true" (click)="closed.emit()">
+  <div class="modal__dialog" (click)="$event.stopPropagation()">
+    <header class="modal__header">
+      <h2>{{ title }}</h2>
+      <button
+        mat-icon-button
+        type="button"
+        class="modal__close"
+        aria-label="Закрыть"
+        (click)="closed.emit()"
+      >
+        ×
+      </button>
+    </header>
+
+    <ng-content />
+  </div>
+</section>

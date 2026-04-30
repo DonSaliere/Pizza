@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">Product placeholder</title>
+  <desc id="desc">Simple placeholder image for product cards.</desc>
+  <rect width="640" height="420" fill="#e5e7eb"/>
+  <rect x="180" y="120" width="280" height="180" rx="8" fill="#ffffff"/>
+  <path d="M220 260l62-74 48 58 36-38 54 54H220z" fill="#9ca3af"/>
+  <circle cx="402" cy="166" r="24" fill="#cbd5e1"/>
+</svg>

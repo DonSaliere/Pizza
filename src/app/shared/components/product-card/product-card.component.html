@@ -1,0 +1,21 @@
+<article class="product-card">
+  <button
+    type="button"
+    class="product-card__image-button"
+    [attr.aria-label]="'Открыть изображение ' + product.title"
+    (click)="imageSelected.emit()"
+  >
+    <img [src]="product.image" [alt]="product.title" class="product-card__image" />
+  </button>
+  <h2>{{ product.title }}</h2>
+  <p>{{ product.description }}</p>
+  <button
+    mat-flat-button
+    type="button"
+    class="product-card__button"
+    [attr.aria-label]="'Добавить ' + product.title + ' за ' + product.price + ' рублей'"
+    (click)="order.emit()"
+  >
+    В корзину
+  </button>
+</article>
